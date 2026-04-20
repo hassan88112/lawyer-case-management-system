@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Details | Lawyer Case Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Case File</p>
+            <h1 th:text="${caseItem.caseName}">Case name</h1>
+            <p class="muted-text" th:text="${caseItem.caseDetails}">Case details</p>
+        </div>
+        <nav class="nav-actions">
+            <a class="button secondary" th:href="@{/cases}">Back to cases</a>
+            <a class="button ghost" th:href="@{/}">Dashboard</a>
+        </nav>
+    </header>
+
+    <section class="detail-grid">
+        <article class="panel">
+            <h2>Case Summary</h2>
+            <dl class="summary-list">
+                <div>
+                    <dt>Status</dt>
+                    <dd th:text="${caseItem.status}">OPEN</dd>
+                </div>
+                <div>
+                    <dt>Judge</dt>
+                    <dd th:text="${caseItem.judgeName}">Judge</dd>
+                </div>
+                <div>
+                    <dt>Lead Lawyer</dt>
+                    <dd th:text="${caseItem.lawyer.name}">Lawyer</dd>
+                </div>
+                <div>
+                    <dt>Start Date</dt>
+                    <dd th:text="${caseItem.startDate}">2026-04-20</dd>
+                </div>
+                <div>
+                    <dt>Expected End Date</dt>
+                    <dd th:text="${caseItem.expectedEndDate}">2026-06-20</dd>
+                </div>
+            </dl>
+        </article>
+
+        <article class="panel">
+            <h2>Clients</h2>
+            <ul class="plain-list">
+                <li th:each="client : ${caseItem.clients}">
+                    <strong th:text="${client.name}">Client name</strong>
+                    <span th:text="${client.email}">client@example.com</span>
+                </li>
+            </ul>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Session Timeline</h2>
+                <p class="muted-text">Upcoming and historical court sessions for this case.</p>
+            </div>
+        </div>
+        <div class="timeline" th:if="${!#lists.isEmpty(caseItem.sessions)}">
+            <article class="timeline-item" th:each="session : ${caseItem.sessions}">
+                <div class="timeline-date" th:text="${session.sessionDate}">2026-04-22</div>
+                <div class="timeline-content" th:text="${session.sessionNotes}">Notes</div>
+            </article>
+        </div>
+        <p th:if="${#lists.isEmpty(caseItem.sessions)}" class="muted-text">No sessions recorded yet.</p>
+    </section>
+</div>
+</body>
+</html>

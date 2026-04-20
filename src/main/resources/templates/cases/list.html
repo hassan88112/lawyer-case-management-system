@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cases | Lawyer Case Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Cases</p>
+            <h1>All Legal Cases</h1>
+            <p class="muted-text">Review assigned lawyers, expected completion dates, and client counts.</p>
+        </div>
+        <nav class="nav-actions">
+            <a class="button secondary" th:href="@{/}">Dashboard</a>
+            <a class="button primary" th:href="@{/cases/new}">Create case</a>
+        </nav>
+    </header>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Case</th>
+                    <th>Status</th>
+                    <th>Lawyer</th>
+                    <th>Start Date</th>
+                    <th>Expected End</th>
+                    <th>Clients</th>
+                    <th>Open</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="caseItem : ${cases}">
+                    <td th:text="${caseItem.caseName}">Case</td>
+                    <td th:text="${caseItem.status}">OPEN</td>
+                    <td th:text="${caseItem.lawyer.name}">Lawyer</td>
+                    <td th:text="${caseItem.startDate}">2026-04-20</td>
+                    <td th:text="${caseItem.expectedEndDate}">2026-05-20</td>
+                    <td th:text="${caseItem.clients.size()}">0</td>
+                    <td><a th:href="@{/cases/{id}(id=${caseItem.id})}">Details</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

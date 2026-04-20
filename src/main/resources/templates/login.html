@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Lawyer Case Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+    <section class="auth-brand">
+        <p class="eyebrow">Legal Operations</p>
+        <h1>Lawyer Case Management</h1>
+        <p class="lede">Track case progress, hearing sessions, client records, and lawyer workload from one secure dashboard.</p>
+        <div class="auth-card muted">
+            <p class="meta-title">Demo access</p>
+            <p>Username: <strong>user</strong></p>
+            <p>Password: <strong>password</strong></p>
+        </div>
+    </section>
+
+    <section class="auth-card">
+        <h2>Sign in</h2>
+        <p class="muted-text">Use the default in-memory account or wire this page to your own user store later.</p>
+
+        <div class="alert success" th:if="${param.logout}">You have been signed out successfully.</div>
+        <div class="alert error" th:if="${param.error}">Invalid username or password. Please try again.</div>
+
+        <form th:action="@{/login}" method="post" class="stack-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter password" required>
+
+            <button type="submit" class="button primary">Login</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

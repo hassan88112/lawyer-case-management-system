@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Case | Lawyer Case Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">New Matter</p>
+            <h1>Create a Legal Case</h1>
+            <p class="muted-text">Register a new matter and assign the responsible lawyer and clients.</p>
+        </div>
+        <nav class="nav-actions">
+            <a class="button secondary" th:href="@{/cases}">Back to cases</a>
+        </nav>
+    </header>
+
+    <section class="panel">
+        <form th:action="@{/cases}" th:object="${caseForm}" method="post" class="stack-form">
+            <label for="caseName">Case name</label>
+            <input id="caseName" type="text" th:field="*{caseName}">
+            <p class="field-error" th:if="${#fields.hasErrors('caseName')}" th:errors="*{caseName}"></p>
+
+            <label for="caseDetails">Case details</label>
+            <textarea id="caseDetails" th:field="*{caseDetails}" rows="4"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('caseDetails')}" th:errors="*{caseDetails}"></p>
+
+            <div class="two-col">
+                <div>
+                    <label for="startDate">Start date</label>
+                    <input id="startDate" type="date" th:field="*{startDate}">
+                    <p class="field-error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></p>
+                </div>
+                <div>
+                    <label for="expectedEndDate">Expected end date</label>
+                    <input id="expectedEndDate" type="date" th:field="*{expectedEndDate}">
+                    <p class="field-error" th:if="${#fields.hasErrors('expectedEndDate')}" th:errors="*{expectedEndDate}"></p>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <label for="status">Status</label>
+                    <select id="status" th:field="*{status}">
+                        <option value="">Select status</option>
+                        <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></p>
+                </div>
+                <div>
+                    <label for="judgeName">Judge name</label>
+                    <input id="judgeName" type="text" th:field="*{judgeName}">
+                    <p class="field-error" th:if="${#fields.hasErrors('judgeName')}" th:errors="*{judgeName}"></p>
+                </div>
+            </div>
+
+            <label for="lawyerId">Responsible lawyer</label>
+            <select id="lawyerId" th:field="*{lawyerId}">
+                <option value="">Select lawyer</option>
+                <option th:each="lawyer : ${lawyers}" th:value="${lawyer.id}" th:text="${lawyer.name + ' - ' + lawyer.specialization}"></option>
+            </select>
+            <p class="field-error" th:if="${#fields.hasErrors('lawyerId')}" th:errors="*{lawyerId}"></p>
+
+            <label for="clientIds">Clients</label>
+            <select id="clientIds" th:field="*{clientIds}" multiple size="5">
+                <option th:each="client : ${clients}" th:value="${client.id}" th:text="${client.name + ' (' + client.nationalId + ')'}"></option>
+            </select>
+            <p class="field-error" th:if="${#fields.hasErrors('clientIds')}" th:errors="*{clientIds}"></p>
+
+            <button type="submit" class="button primary">Create case</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Lawyer Case Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Dashboard</p>
+            <h1>Lawyer Case Management</h1>
+            <p class="muted-text">A quick view of active matters, upcoming sessions, and assigned counsel.</p>
+        </div>
+        <nav class="nav-actions">
+            <a class="button secondary" th:href="@{/cases}">Browse cases</a>
+            <a class="button primary" th:href="@{/cases/new}">Add case</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="button ghost" type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <section class="metrics-grid">
+        <article class="metric-card">
+            <span>Total Cases</span>
+            <strong th:text="${totalCases}">0</strong>
+        </article>
+        <article class="metric-card">
+            <span>Active Cases</span>
+            <strong th:text="${activeCases}">0</strong>
+        </article>
+        <article class="metric-card">
+            <span>Upcoming Sessions</span>
+            <strong th:text="${upcomingSessions}">0</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Case Overview</h2>
+                <p class="muted-text">Current matters, next scheduled session, and lead attorney.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Case</th>
+                    <th>Status</th>
+                    <th>Lawyer</th>
+                    <th>Judge</th>
+                    <th>Clients</th>
+                    <th>Next Session</th>
+                    <th>Open</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${dashboardRows}">
+                    <td th:text="${row.caseName}">Case name</td>
+                    <td><span class="status-pill" th:text="${row.status}">OPEN</span></td>
+                    <td th:text="${row.lawyerName}">Lawyer</td>
+                    <td th:text="${row.judgeName}">Judge</td>
+                    <td th:text="${row.clientCount}">0</td>
+                    <td th:text="${row.nextSessionDate != null ? row.nextSessionDate : 'No session planned'}">2026-04-20</td>
+                    <td><a th:href="@{/cases/{id}(id=${row.caseId})}">View</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

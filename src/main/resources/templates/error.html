@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error | Lawyer Case Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <section class="panel centered-panel">
+        <p class="eyebrow">Error</p>
+        <h1>Something needs attention</h1>
+        <p class="muted-text" th:text="${errorMessage}">An unexpected error occurred.</p>
+        <a class="button primary" th:href="@{/}">Return to dashboard</a>
+    </section>
+</div>
+</body>
+</html>
